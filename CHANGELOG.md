@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 
 ### Changed
+- Bumped curl-impersonate to v2.3.3 (`050900a`, was v2.3.2+ `4fd3c5b`; curl stays at 8.23.0). Notable changes:
+  - The `chrome151`, `chrome151_macos`, `chrome152`, `chrome152_macos`, `firefox153`, `firefox154` and `firefox155` targets send their default headers in canonical case (e.g. `User-Agent` instead of `user-agent`), as those browsers do over HTTP/1.1. The Chrome targets also put `Host` first in the header order.
+  - zstd bumped to 1.6.0 (was 1.5.7).
 
 ## [5.2.5] - 2026-11-26
 

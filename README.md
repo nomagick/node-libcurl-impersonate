@@ -254,8 +254,8 @@ The maintainers of node-libcurl and thousands of other packages are working with
 
 ## Detailed Installation
 
-The latest version of this package has prebuilt binaries (thanks to [node-pre-gyp](https://github.com/mapbox/node-pre-gyp/)) 
- available for:
+The latest version of this package has prebuilt binaries, downloaded from the GitHub release at install time
+(set `npm_config_node_libcurl_binary_host_mirror` to download them from a mirror instead), available for:
 * Node.js: Latest two versions on active LTS + Current version (see https://github.com/nodejs/Release)
 * Electron: Latest 2 major versions
 
@@ -273,19 +273,12 @@ Protocols: dict, file, ftp, ftps, gopher, gophers, http, https, imap, imaps, lda
 Features: AsynchDNS, IDN, IPv6, Largefile, NTLM, SSL, libz, brotli, TLS-SRP, HTTP2, UnixSockets, HTTPS-proxy, alt-svc
 ```
 
-If there is no prebuilt binary available that matches your system, or if the installation fails, then you will need an environment capable of compiling Node.js addons, which means:
-- [python 3.x](https://www.python.org/downloads/) installed
-- updated C++ compiler able to compile C++17 (C++20 for Electron >= v32).
+Prebuilt binaries are published for macOS arm64 and Linux x64 and arm64. If there is no prebuilt binary for
+your system, or it does not load, the installation fails: it does not fall back to building from source.
 
-If you don't want to use the prebuilt binary even if it works on your system, you can pass a flag when installing:
-> With `npm`
-```sh
-npm install node-libcurl --build-from-source
-```
-> With `yarn`
-```sh
-npm_config_build_from_source=true yarn add node-libcurl
-```
+To build the addon yourself, clone the repository with its `deps/curl-impersonate` submodule and install with
+`npm_config_build_from_source=true pnpm install`. That needs an environment capable of compiling Node.js addons and
+curl-impersonate (python 3.x, a C++20 compiler, CMake and Ninja).
 
 ### Important Notes on Prebuilt Binaries / Direct Installation
 

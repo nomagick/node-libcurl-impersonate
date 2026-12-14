@@ -19,7 +19,7 @@
     "typeRoots": ["node_modules/@types", "types/external"],
     "types": ["node"],
     "noUnusedLocals": true,
-    "importHelpers": true,
+    "importHelpers": false,
     "skipLibCheck": true
   },
   "include": ["lib/**/*"],

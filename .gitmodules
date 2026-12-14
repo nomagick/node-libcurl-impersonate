@@ -4,4 +4,4 @@
 	url 	 = https://github.com/microsoft/vcpkg.git
 [submodule "deps/curl-impersonate"]
 	path = deps/curl-impersonate
-	url = https://github.com/lexiforest/curl-impersonate.git
+	url = https://github.com/nomagick/curl-impersonate.git

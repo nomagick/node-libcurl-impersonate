@@ -204,7 +204,7 @@ if ($ElectronVersion) {
 } else {
     try {
         # Test basic functionality
-        pnpm exec ts-node -e "console.log(require('./lib').Curl.getVersionInfoString())"
+        pnpm exec tsx -e "console.log(require('./lib').Curl.getVersionInfoString())"
         
         # Run full test suite
         pnpm test

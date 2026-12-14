@@ -7,12 +7,26 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 
 ### Breaking Change
+- Requires Node.js `^22.22.2 || ^24.15.0 || >=26` (was `>=22.14`), the range node-gyp 13 supports.
+- Installation fails when there is no prebuilt binary for the platform (published for macOS arm64 and Linux x64/arm64) or it does not load, instead of falling back to building from source. Building from source (`npm_config_build_from_source=true`) now requires a git checkout with the `deps/curl-impersonate` submodule; it no longer downloads an old curl-impersonate release outside git.
 
 ### Fixed
 
 ### Added
+- `TLS_GREASE_SIGALGS` option (curl-impersonate): send a GREASE value in the TLS ClientHello `signature_algorithms` extension (TCP only), as Chrome 158 does.
+- `TLS_TRUST_ANCHORS_PERMUTE` option (curl-impersonate fork): shuffle the `TLS_TRUST_ANCHORS` IDs on each connection (`1`, as Chrome 152/153 do), or send them sorted (`0`, the default, as Chrome 154+ do). Impersonate targets set it too, so set it after `IMPERSONATE` to override the target.
 
 ### Changed
+- Trimmed the runtime dependencies to `env-paths`, `node-addon-api` and `node-gyp`. A fresh install goes from 86 packages with 5 known vulnerabilities to 17 packages with none.
+  - The prebuilt binding is now downloaded by `scripts/download-binding.js` with Node.js's `fetch` and the system `tar` (archive entries are checked before extraction) instead of `@mapbox/node-pre-gyp`, whose tar 7 dependency has unfixed advisories. Builds from source call `node-gyp` directly. `npm_config_node_libcurl_binary_host_mirror` still works. `@mapbox/node-pre-gyp` remains a dev dependency for the CI scripts inherited from upstream.
+  - node-gyp bumped to 13.2.0 (was 12.3.0), node-addon-api to 8.9.2 (was 8.5.0).
+  - Removed `npmlog`, `rimraf` and `tslib` (TypeScript helpers are now inlined).
+- Removed unused dev dependencies (`electron`, `@electron/rebuild`, `node-abi`, `np`, `semver`, `@eslint/eslintrc`, `@microsoft/api-documenter`, `@types/body-parser`, `typedoc-plugin-ga`, `typedoc-plugin-nojekyll`) and updated vitest to 5.1.2 and other dev tools to patched versions.
+- curl-impersonate now comes from [nomagick/curl-impersonate](https://github.com/nomagick/curl-impersonate), a fork that adds `CURLOPT_TLS_TRUST_ANCHORS_PERMUTE` on top of upstream.
+- Bumped curl-impersonate to v2.4.2+ (`9abfd8d`, upstream `a30b3d8`; was v2.3.3 `050900a`; curl stays at 8.23.0). Notable changes:
+  - New `chrome154` (macOS 26.0, with HTTP/3 fingerprints) and `firefox160` impersonate targets.
+  - New `TLS_GREASE_SIGALGS` easy option (see Added). Targets also gained a trust-anchor permutation setting, which the fork exposes as `TLS_TRUST_ANCHORS_PERMUTE`.
+  - BoringSSL patch re-synced. The location-safe redirect check blocks more addresses.
 - Bumped curl-impersonate to v2.3.3 (`050900a`, was v2.3.2+ `4fd3c5b`; curl stays at 8.23.0). Notable changes:
   - The `chrome151`, `chrome151_macos`, `chrome152`, `chrome152_macos`, `firefox153`, `firefox154` and `firefox155` targets send their default headers in canonical case (e.g. `User-Agent` instead of `user-agent`), as those browsers do over HTTP/1.1. The Chrome targets also put `Host` first in the header order.
   - zstd bumped to 1.6.0 (was 1.5.7).

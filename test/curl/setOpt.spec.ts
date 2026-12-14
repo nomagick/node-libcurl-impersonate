@@ -71,6 +71,12 @@ describe('setOpt()', () => {
     curl.setOpt('WRITEFUNCTION', null)
   })
 
+  it('should accept TLS_GREASE_SIGALGS (curl-impersonate)', () => {
+    curl.setOpt('TLS_GREASE_SIGALGS', true)
+    curl.setOpt(Curl.option.TLS_GREASE_SIGALGS, 0)
+    curl.setOpt('TLS_GREASE_SIGALGS', null)
+  })
+
   it('should not accept invalid argument type', () => {
     const optionsToTest = [
       ['URL', 0],

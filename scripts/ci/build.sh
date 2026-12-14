@@ -490,7 +490,7 @@ if [ "$RUN_TESTS" == "true" ]; then
   elif [ -n "$NWJS_VERSION" ]; then
     echo "No tests available for node-webkit (nw.js)"
   else
-    pnpm exec ts-node -e "console.log(require('./lib').Curl.getVersionInfoString())" || true
+    pnpm exec tsx -e "console.log(require('./lib').Curl.getVersionInfoString())" || true
     pnpm test
   fi
 fi

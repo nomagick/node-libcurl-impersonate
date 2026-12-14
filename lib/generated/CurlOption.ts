@@ -2044,6 +2044,13 @@ export interface CurlOption {
   readonly TLS_GREASE: 'TLS_GREASE'
 
   /**
+   * curl-impersonate: Send a GREASE value in the ClientHello signature_algorithms extension (TCP only), as Chrome 158 does.
+   *
+   * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/a30b3d8f82ba4f113563713dc6615b9cc3e0a61a/patches/curl.patch#L1124-L1126](https://github.com/lexiforest/curl-impersonate/blob/a30b3d8f82ba4f113563713dc6615b9cc3e0a61a/patches/curl.patch#L1124-L1126)
+   */
+  readonly TLS_GREASE_SIGALGS: 'TLS_GREASE_SIGALGS'
+
+  /**
    * curl-impersonate: firefox key_shares_limit.
    *
    * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/2447279b1a388ba907f4bfe4fe02aadd1dc24376/patches/curl.patch#L182](https://github.com/lexiforest/curl-impersonate/blob/2447279b1a388ba907f4bfe4fe02aadd1dc24376/patches/curl.patch#L182)
@@ -2084,6 +2091,13 @@ export interface CurlOption {
    * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/a389715b26d064dfcf32b18b7a1d3eb753995a76/patches/curl.patch#L992-L993](https://github.com/lexiforest/curl-impersonate/blob/a389715b26d064dfcf32b18b7a1d3eb753995a76/patches/curl.patch#L992-L993)
    */
   readonly TLS_TRUST_ANCHORS: 'TLS_TRUST_ANCHORS'
+
+  /**
+   * curl-impersonate (nomagick fork): shuffle the TLS_TRUST_ANCHORS IDs on each connection, as Chrome 152/153 do. 0 (default) sorts them by their encoded bytes, as Chrome 154 and newer do.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/9abfd8dc16dc0d67ae109cddd099ab800043f4d2/patches/curl.patch#L1128-L1131](https://github.com/nomagick/curl-impersonate/blob/9abfd8dc16dc0d67ae109cddd099ab800043f4d2/patches/curl.patch#L1128-L1131)
+   */
+  readonly TLS_TRUST_ANCHORS_PERMUTE: 'TLS_TRUST_ANCHORS_PERMUTE'
 
   /**
    * curl-impersonate: : Use the new ALPS code point.
@@ -4290,6 +4304,13 @@ export const CurlOptionCamelCaseMap = {
   tlsGrease: 'TLS_GREASE',
 
   /**
+   * curl-impersonate: Send a GREASE value in the ClientHello signature_algorithms extension (TCP only), as Chrome 158 does.
+   *
+   * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/a30b3d8f82ba4f113563713dc6615b9cc3e0a61a/patches/curl.patch#L1124-L1126](https://github.com/lexiforest/curl-impersonate/blob/a30b3d8f82ba4f113563713dc6615b9cc3e0a61a/patches/curl.patch#L1124-L1126)
+   */
+  tlsGreaseSigalgs: 'TLS_GREASE_SIGALGS',
+
+  /**
    * curl-impersonate: firefox key_shares_limit.
    *
    * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/2447279b1a388ba907f4bfe4fe02aadd1dc24376/patches/curl.patch#L182](https://github.com/lexiforest/curl-impersonate/blob/2447279b1a388ba907f4bfe4fe02aadd1dc24376/patches/curl.patch#L182)
@@ -4330,6 +4351,13 @@ export const CurlOptionCamelCaseMap = {
    * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/a389715b26d064dfcf32b18b7a1d3eb753995a76/patches/curl.patch#L992-L993](https://github.com/lexiforest/curl-impersonate/blob/a389715b26d064dfcf32b18b7a1d3eb753995a76/patches/curl.patch#L992-L993)
    */
   tlsTrustAnchors: 'TLS_TRUST_ANCHORS',
+
+  /**
+   * curl-impersonate (nomagick fork): shuffle the TLS_TRUST_ANCHORS IDs on each connection, as Chrome 152/153 do. 0 (default) sorts them by their encoded bytes, as Chrome 154 and newer do.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/9abfd8dc16dc0d67ae109cddd099ab800043f4d2/patches/curl.patch#L1128-L1131](https://github.com/nomagick/curl-impersonate/blob/9abfd8dc16dc0d67ae109cddd099ab800043f4d2/patches/curl.patch#L1128-L1131)
+   */
+  tlsTrustAnchorsPermute: 'TLS_TRUST_ANCHORS_PERMUTE',
 
   /**
    * curl-impersonate: : Use the new ALPS code point.
@@ -4824,12 +4852,14 @@ export type CurlOptionName =
   | 'TLS_DELEGATED_CREDENTIALS'
   | 'TLS_EXTENSION_ORDER'
   | 'TLS_GREASE'
+  | 'TLS_GREASE_SIGALGS'
   | 'TLS_KEY_SHARES_LIMIT'
   | 'TLS_KEY_USAGE_NO_CHECK'
   | 'TLS_RECORD_SIZE_LIMIT'
   | 'TLS_SIGNED_CERT_TIMESTAMPS'
   | 'TLS_STATUS_REQUEST'
   | 'TLS_TRUST_ANCHORS'
+  | 'TLS_TRUST_ANCHORS_PERMUTE'
   | 'TLS_USE_NEW_ALPS_CODEPOINT'
   | 'TLS13_CIPHERS'
   | 'TLSAUTH_PASSWORD'
@@ -9016,11 +9046,25 @@ export type CurlOptionValueType = {
   TLS_GREASE?: string | number | boolean | null
 
   /**
+   * curl-impersonate: Send a GREASE value in the ClientHello signature_algorithms extension (TCP only), as Chrome 158 does.
+   *
+   * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/a30b3d8f82ba4f113563713dc6615b9cc3e0a61a/patches/curl.patch#L1124-L1126](https://github.com/lexiforest/curl-impersonate/blob/a30b3d8f82ba4f113563713dc6615b9cc3e0a61a/patches/curl.patch#L1124-L1126)
+   */
+  TLS_GREASE_SIGALGS?: string | number | boolean | null
+
+  /**
    * curl-impersonate: enable tls grease.
    *
    * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/2447279b1a388ba907f4bfe4fe02aadd1dc24376/patches/curl.patch#L158](https://github.com/lexiforest/curl-impersonate/blob/2447279b1a388ba907f4bfe4fe02aadd1dc24376/patches/curl.patch#L158)
    */
   tlsGrease?: string | number | boolean | null
+
+  /**
+   * curl-impersonate: Send a GREASE value in the ClientHello signature_algorithms extension (TCP only), as Chrome 158 does.
+   *
+   * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/a30b3d8f82ba4f113563713dc6615b9cc3e0a61a/patches/curl.patch#L1124-L1126](https://github.com/lexiforest/curl-impersonate/blob/a30b3d8f82ba4f113563713dc6615b9cc3e0a61a/patches/curl.patch#L1124-L1126)
+   */
+  tlsGreaseSigalgs?: string | number | boolean | null
 
   /**
    * curl-impersonate: firefox key_shares_limit.
@@ -9100,11 +9144,25 @@ export type CurlOptionValueType = {
   TLS_TRUST_ANCHORS?: string | number | boolean | null
 
   /**
+   * curl-impersonate (nomagick fork): shuffle the TLS_TRUST_ANCHORS IDs on each connection, as Chrome 152/153 do. 0 (default) sorts them by their encoded bytes, as Chrome 154 and newer do.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/9abfd8dc16dc0d67ae109cddd099ab800043f4d2/patches/curl.patch#L1128-L1131](https://github.com/nomagick/curl-impersonate/blob/9abfd8dc16dc0d67ae109cddd099ab800043f4d2/patches/curl.patch#L1128-L1131)
+   */
+  TLS_TRUST_ANCHORS_PERMUTE?: string | number | boolean | null
+
+  /**
    * curl-impersonate: Comma-separated TLS trust anchor relative OIDs.
    *
    * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/a389715b26d064dfcf32b18b7a1d3eb753995a76/patches/curl.patch#L992-L993](https://github.com/lexiforest/curl-impersonate/blob/a389715b26d064dfcf32b18b7a1d3eb753995a76/patches/curl.patch#L992-L993)
    */
   tlsTrustAnchors?: string | number | boolean | null
+
+  /**
+   * curl-impersonate (nomagick fork): shuffle the TLS_TRUST_ANCHORS IDs on each connection, as Chrome 152/153 do. 0 (default) sorts them by their encoded bytes, as Chrome 154 and newer do.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/9abfd8dc16dc0d67ae109cddd099ab800043f4d2/patches/curl.patch#L1128-L1131](https://github.com/nomagick/curl-impersonate/blob/9abfd8dc16dc0d67ae109cddd099ab800043f4d2/patches/curl.patch#L1128-L1131)
+   */
+  tlsTrustAnchorsPermute?: string | number | boolean | null
 
   /**
    * curl-impersonate: : Use the new ALPS code point.

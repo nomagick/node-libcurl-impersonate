@@ -378,6 +378,24 @@ const run = async () => {
           'non-negative values select a fixed number.',
         url: 'https://github.com/lexiforest/curl-impersonate/blob/6e8f87760a4dd96771e96fc9d55440dcd8845243/patches/curl.patch#L1001-L1003',
       },
+      {
+        constantOriginal: 'CURLOPT_TLS_GREASE_SIGALGS',
+        constantName: 'TLS_GREASE_SIGALGS',
+        constantNameCamelCase: 'tlsGreaseSigalgs',
+        description:
+          'curl-impersonate: Send a GREASE value in the ClientHello ' +
+          'signature_algorithms extension (TCP only), as Chrome 158 does.',
+        url: 'https://github.com/lexiforest/curl-impersonate/blob/a30b3d8f82ba4f113563713dc6615b9cc3e0a61a/patches/curl.patch#L1124-L1126',
+      },
+      {
+        constantOriginal: 'CURLOPT_TLS_TRUST_ANCHORS_PERMUTE',
+        constantName: 'TLS_TRUST_ANCHORS_PERMUTE',
+        constantNameCamelCase: 'tlsTrustAnchorsPermute',
+        description:
+          'curl-impersonate (nomagick fork): shuffle the TLS_TRUST_ANCHORS IDs on each connection, ' +
+          'as Chrome 152/153 do. 0 (default) sorts them by their encoded bytes, as Chrome 154 and newer do.',
+        url: 'https://github.com/nomagick/curl-impersonate/blob/9abfd8dc16dc0d67ae109cddd099ab800043f4d2/patches/curl.patch#L1128-L1131',
+      },
     ],
   )
 

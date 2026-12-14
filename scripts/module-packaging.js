@@ -5,9 +5,9 @@
  * LICENSE file in the root directory of this source tree.
  */
 const { Octokit } = require('@octokit/rest')
-const log = require('npmlog')
 const fs = require('fs')
 const path = require('path')
+const util = require('util')
 const tag =
   process.env['NODE_LIBCURL_VERSION_TAG'] ||
   'v' + require('../package.json').version //current version of the package.
@@ -15,7 +15,18 @@ const tag =
 const args = process.argv.splice(2, 2)
 const validArgs = ['--publish', '--unpublish']
 
-log.heading = 'node-libcurl'
+// npmlog-style calls: log.info(prefix, format, ...args)
+const log = Object.fromEntries(
+  ['info', 'warn', 'error'].map((level) => [
+    level,
+    (prefix, ...args) =>
+      console[level === 'info' ? 'log' : level](
+        `node-libcurl ${level}`,
+        ...(prefix ? [prefix] : []),
+        util.format(...args),
+      ),
+  ]),
+)
 
 if (args.length !== 2) {
   log.error('', 'invalid number of arguments passed to module-packaging script')

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 
 ### Breaking Change
+
+### Fixed
+
+### Added
+
+### Changed
+
+## [5.2.6] - 2026-12-14
+
+### Breaking Change
 - Requires Node.js `^22.22.2 || ^24.15.0 || >=26` (was `>=22.14`), the range node-gyp 13 supports.
 - Installation fails when there is no prebuilt binary for the platform (published for macOS arm64 and Linux x64/arm64) or it does not load, instead of falling back to building from source. Building from source (`npm_config_build_from_source=true`) now requires a git checkout with the `deps/curl-impersonate` submodule; it no longer downloads an old curl-impersonate release outside git.
 
@@ -27,9 +37,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
   - New `chrome154` (macOS 26.0, with HTTP/3 fingerprints) and `firefox160` impersonate targets.
   - New `TLS_GREASE_SIGALGS` easy option (see Added). Targets also gained a trust-anchor permutation setting, which the fork exposes as `TLS_TRUST_ANCHORS_PERMUTE`.
   - BoringSSL patch re-synced. The location-safe redirect check blocks more addresses.
-- Bumped curl-impersonate to v2.3.3 (`050900a`, was v2.3.2+ `4fd3c5b`; curl stays at 8.23.0). Notable changes:
-  - The `chrome151`, `chrome151_macos`, `chrome152`, `chrome152_macos`, `firefox153`, `firefox154` and `firefox155` targets send their default headers in canonical case (e.g. `User-Agent` instead of `user-agent`), as those browsers do over HTTP/1.1. The Chrome targets also put `Host` first in the header order.
-  - zstd bumped to 1.6.0 (was 1.5.7).
 
 ## [5.2.5] - 2026-11-26
 
@@ -62,6 +69,9 @@ From upstream node-libcurl v5.2.0:
 - Added `CurlAltSvc` and the enum members `CurlFileType.Unknown`, `CurlMultiNetworkChanged.ClearAll`, `CurlSshKeyType.Rsa1`, `CurlSshKeyMatch.Missing`, `CurlVersion.Hsts`, and `CurlVersion.ThreadSafe`. ([#461](https://github.com/JCMais/node-libcurl/pull/461))
 
 ### Changed
+- Bumped curl-impersonate to v2.3.3 (`050900a`, was v2.3.2+ `4fd3c5b`; curl stays at 8.23.0). Notable changes:
+  - The `chrome151`, `chrome151_macos`, `chrome152`, `chrome152_macos`, `firefox153`, `firefox154` and `firefox155` targets send their default headers in canonical case (e.g. `User-Agent` instead of `user-agent`), as those browsers do over HTTP/1.1. The Chrome targets also put `Host` first in the header order.
+  - zstd bumped to 1.6.0 (was 1.5.7).
 - Rebased onto upstream [node-libcurl v5.2.0](https://github.com/JCMais/node-libcurl/releases/tag/v5.2.0) (was v5.1.2). The fixes and additions above come from that release. curl-impersonate stays at v2.3.2+ (`4fd3c5b`, curl 8.23.0).
 
 ## [5.2.4] - 2026-11-26
@@ -692,7 +702,8 @@ Special Thanks to [@koskokos2](https://github.com/koskokos2) for their contribut
 - Improved code style, started using prettier
 ## [1.2.0] - 2017-08-28
 
-[Unreleased]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.5...HEAD
+[Unreleased]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.6...HEAD
+[5.2.6]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.5...v5.2.6
 [5.2.5]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.4...v5.2.5
 [5.2.4]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.3...v5.2.4
 [5.2.3]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.2...v5.2.3

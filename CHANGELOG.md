@@ -14,6 +14,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 
+## [5.2.7] - 2026-12-16
+
+### Fixed
+- The `HTTPBASEHEADER` option is now typed as `string[] | null`. It was typed as `string | number | boolean | null`, so a header list could not be passed from TypeScript without a cast.
+
+### Added
+- `HTTP3_HTTPBASEHEADER` option (curl-impersonate fork): the HTTP/3 counterpart of `HTTPBASEHEADER`. It sets the default browser headers used on HTTP/3 connections, which previously could only be set by an `IMPERSONATE` target. Set it after `IMPERSONATE` to override the target's HTTP/3 defaults.
+  - It replaces the target's HTTP/3 defaults entirely, and is merged with `HTTPHEADER` like `HTTPBASEHEADER` is: a custom header with the same name replaces the default in place, other custom headers are appended. The list is copied, so it can be changed or dropped afterwards. `null` clears it.
+  - It is only used for HTTP/3. HTTP/1.1 and HTTP/2 requests keep using `HTTPBASEHEADER`, and `HTTP3_HTTPHEADER` still replaces both on HTTP/3 without merging.
+  - Header order still comes from `HTTP3_HTTPHEADER_ORDER` (falling back to `HTTPHEADER_ORDER`). Headers missing from the order string are sent last, so add the names of any extra headers to it if their position matters.
+
+### Changed
+- The curl-impersonate `curl.patch` was regenerated against curl 8.23.0 to add `CURLOPT_HTTP3_HTTPBASEHEADER`. The impersonate target code now sets the HTTP/3 defaults through this option instead of writing the handle state directly. Behavior for existing targets is unchanged.
+
 ## [5.2.6] - 2026-12-14
 
 ### Breaking Change
@@ -702,7 +716,8 @@ Special Thanks to [@koskokos2](https://github.com/koskokos2) for their contribut
 - Improved code style, started using prettier
 ## [1.2.0] - 2017-08-28
 
-[Unreleased]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.6...HEAD
+[Unreleased]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.7...HEAD
+[5.2.7]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.6...v5.2.7
 [5.2.6]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.5...v5.2.6
 [5.2.5]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.4...v5.2.5
 [5.2.4]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.3...v5.2.4

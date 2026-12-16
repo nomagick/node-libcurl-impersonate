@@ -5,6 +5,8 @@ const optionKindMap = {
     'CONNECT_TO',
     'HTTP200ALIASES',
     'HTTPHEADER',
+    'HTTPBASEHEADER',
+    'HTTP3_HTTPBASEHEADER',
     'MAIL_RCPT',
     'PROXYHEADER',
     'POSTQUOTE',

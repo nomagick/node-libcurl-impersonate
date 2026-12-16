@@ -299,6 +299,16 @@ const run = async () => {
         url: 'https://github.com/lexiforest/curl-impersonate/blob/8e674f96ebae13cdc97b488abb45283e99bd3571/patches/curl.patch#L927',
       },
       {
+        constantOriginal: 'CURLOPT_HTTP3_HTTPBASEHEADER',
+        constantName: 'HTTP3_HTTPBASEHEADER',
+        constantNameCamelCase: 'http3HttpBaseHeader',
+        description:
+          'curl-impersonate: A list of headers used by the impersonated browser over HTTP/3. ' +
+          'If given, used instead of CURLOPT_HTTPBASEHEADER for HTTP/3 connections ' +
+          'and merged with CURLOPT_HTTPHEADER.',
+        url: 'https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch',
+      },
+      {
         constantOriginal: 'CURLOPT_HTTP3_HTTPHEADER',
         constantName: 'HTTP3_HTTPHEADER',
         constantNameCamelCase: 'http3Httpheader',

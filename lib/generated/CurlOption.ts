@@ -714,6 +714,20 @@ export interface CurlOption {
   readonly HTTP3_TLS_EXTENSION_ORDER: 'HTTP3_TLS_EXTENSION_ORDER'
 
   /**
+   * curl-impersonate: HTTP/3-specific signed_certificate_timestamp extension (18). -1 (default) inherits TLS_SIGNED_CERT_TIMESTAMPS, 0 disables it and 1 enables it for QUIC handshakes. TCP handshakes always use TLS_SIGNED_CERT_TIMESTAMPS.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch](https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch)
+   */
+  readonly HTTP3_TLS_SIGNED_CERT_TIMESTAMPS: 'HTTP3_TLS_SIGNED_CERT_TIMESTAMPS'
+
+  /**
+   * curl-impersonate: HTTP/3-specific status_request extension (5). -1 (default) inherits TLS_STATUS_REQUEST, 0 disables it and 1 enables it for QUIC handshakes. TCP handshakes always use TLS_STATUS_REQUEST.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch](https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch)
+   */
+  readonly HTTP3_TLS_STATUS_REQUEST: 'HTTP3_TLS_STATUS_REQUEST'
+
+  /**
    * HTTP server authentication methods.
    *
    * Official libcurl documentation: [https://curl.haxx.se/libcurl/c/CURLOPT_HTTPAUTH.html](https://curl.haxx.se/libcurl/c/CURLOPT_HTTPAUTH.html)
@@ -2981,6 +2995,20 @@ export const CurlOptionCamelCaseMap = {
   http3TlsExtensionOrder: 'HTTP3_TLS_EXTENSION_ORDER',
 
   /**
+   * curl-impersonate: HTTP/3-specific signed_certificate_timestamp extension (18). -1 (default) inherits TLS_SIGNED_CERT_TIMESTAMPS, 0 disables it and 1 enables it for QUIC handshakes. TCP handshakes always use TLS_SIGNED_CERT_TIMESTAMPS.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch](https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch)
+   */
+  http3TlsSignedCertTimestamps: 'HTTP3_TLS_SIGNED_CERT_TIMESTAMPS',
+
+  /**
+   * curl-impersonate: HTTP/3-specific status_request extension (5). -1 (default) inherits TLS_STATUS_REQUEST, 0 disables it and 1 enables it for QUIC handshakes. TCP handshakes always use TLS_STATUS_REQUEST.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch](https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch)
+   */
+  http3TlsStatusRequest: 'HTTP3_TLS_STATUS_REQUEST',
+
+  /**
    * HTTP server authentication methods.
    *
    * Official libcurl documentation: [https://curl.haxx.se/libcurl/c/CURLOPT_HTTPAUTH.html](https://curl.haxx.se/libcurl/c/CURLOPT_HTTPAUTH.html)
@@ -4676,6 +4704,8 @@ export type CurlOptionName =
   | 'HTTP3_SSL_EC_CURVES'
   | 'HTTP3_SSL_PERMUTE_EXTENSIONS'
   | 'HTTP3_TLS_EXTENSION_ORDER'
+  | 'HTTP3_TLS_SIGNED_CERT_TIMESTAMPS'
+  | 'HTTP3_TLS_STATUS_REQUEST'
   | 'HTTPAUTH'
   | 'HTTPBASEHEADER'
   | 'HTTPGET'
@@ -6345,11 +6375,39 @@ export type CurlOptionValueType = {
   HTTP3_TLS_EXTENSION_ORDER?: string | number | boolean | null
 
   /**
+   * curl-impersonate: HTTP/3-specific signed_certificate_timestamp extension (18). -1 (default) inherits TLS_SIGNED_CERT_TIMESTAMPS, 0 disables it and 1 enables it for QUIC handshakes. TCP handshakes always use TLS_SIGNED_CERT_TIMESTAMPS.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch](https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch)
+   */
+  HTTP3_TLS_SIGNED_CERT_TIMESTAMPS?: string | number | boolean | null
+
+  /**
+   * curl-impersonate: HTTP/3-specific status_request extension (5). -1 (default) inherits TLS_STATUS_REQUEST, 0 disables it and 1 enables it for QUIC handshakes. TCP handshakes always use TLS_STATUS_REQUEST.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch](https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch)
+   */
+  HTTP3_TLS_STATUS_REQUEST?: string | number | boolean | null
+
+  /**
    * curl-impersonate: TLS extension order for HTTP/3 (QUIC TLS).
    *
    * Official libcurl documentation: [https://github.com/lexiforest/curl-impersonate/blob/8e674f96ebae13cdc97b488abb45283e99bd3571/patches/curl.patch#L924](https://github.com/lexiforest/curl-impersonate/blob/8e674f96ebae13cdc97b488abb45283e99bd3571/patches/curl.patch#L924)
    */
   http3TlsExtensionOrder?: string | number | boolean | null
+
+  /**
+   * curl-impersonate: HTTP/3-specific signed_certificate_timestamp extension (18). -1 (default) inherits TLS_SIGNED_CERT_TIMESTAMPS, 0 disables it and 1 enables it for QUIC handshakes. TCP handshakes always use TLS_SIGNED_CERT_TIMESTAMPS.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch](https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch)
+   */
+  http3TlsSignedCertTimestamps?: string | number | boolean | null
+
+  /**
+   * curl-impersonate: HTTP/3-specific status_request extension (5). -1 (default) inherits TLS_STATUS_REQUEST, 0 disables it and 1 enables it for QUIC handshakes. TCP handshakes always use TLS_STATUS_REQUEST.
+   *
+   * Official libcurl documentation: [https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch](https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch)
+   */
+  http3TlsStatusRequest?: string | number | boolean | null
 
   /**
    * HTTP server authentication methods.

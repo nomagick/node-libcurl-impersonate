@@ -180,6 +180,26 @@ const run = async () => {
         url: 'https://github.com/lexiforest/curl-impersonate/blob/2447279b1a388ba907f4bfe4fe02aadd1dc24376/patches/curl.patch#L173',
       },
       {
+        constantOriginal: 'CURLOPT_HTTP3_TLS_STATUS_REQUEST',
+        constantName: 'HTTP3_TLS_STATUS_REQUEST',
+        constantNameCamelCase: 'http3TlsStatusRequest',
+        description:
+          'curl-impersonate: HTTP/3-specific status_request extension (5). ' +
+          '-1 (default) inherits TLS_STATUS_REQUEST, 0 disables it and 1 enables it for QUIC handshakes. ' +
+          'TCP handshakes always use TLS_STATUS_REQUEST.',
+        url: 'https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch',
+      },
+      {
+        constantOriginal: 'CURLOPT_HTTP3_TLS_SIGNED_CERT_TIMESTAMPS',
+        constantName: 'HTTP3_TLS_SIGNED_CERT_TIMESTAMPS',
+        constantNameCamelCase: 'http3TlsSignedCertTimestamps',
+        description:
+          'curl-impersonate: HTTP/3-specific signed_certificate_timestamp extension (18). ' +
+          '-1 (default) inherits TLS_SIGNED_CERT_TIMESTAMPS, 0 disables it and 1 enables it for QUIC handshakes. ' +
+          'TCP handshakes always use TLS_SIGNED_CERT_TIMESTAMPS.',
+        url: 'https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch',
+      },
+      {
         constantOriginal: 'CURLOPT_TLS_DELEGATED_CREDENTIALS',
         constantName: 'TLS_DELEGATED_CREDENTIALS',
         constantNameCamelCase: 'tlsDelegatedCredentials',

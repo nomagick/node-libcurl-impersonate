@@ -11,12 +11,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Fixed
 
 ### Added
+
+### Changed
+
+## [5.2.8] - 2026-12-18
+
+### Added
 - `HTTP3_TLS_STATUS_REQUEST` and `HTTP3_TLS_SIGNED_CERT_TIMESTAMPS` options (curl-impersonate fork): HTTP/3-only switches for the `status_request` (5) and `signed_certificate_timestamp` (18) ClientHello extensions. `TLS_STATUS_REQUEST` and `TLS_SIGNED_CERT_TIMESTAMPS` apply to both TCP and QUIC handshakes, so a client that needs them on TCP but not on QUIC (as Chrome does) had no way to do it.
   - `-1` (default) inherits the TCP option, `0` disables the extension on QUIC and `1` enables it, like `HTTP3_SSL_PERMUTE_EXTENSIONS`. Other values are rejected. `true`/`false` map to `1`/`0`.
   - TCP handshakes are never affected by these options.
   - They only decide whether BoringSSL offers the extension. An extension order is an allow-list, so an extension an `HTTP3_TLS_EXTENSION_ORDER` does not list stays out even with `1`. Without an `HTTP3_TLS_EXTENSION_ORDER`, QUIC uses `TLS_EXTENSION_ORDER`.
-
-### Changed
 
 ## [5.2.7] - 2026-12-16
 
@@ -720,7 +724,8 @@ Special Thanks to [@koskokos2](https://github.com/koskokos2) for their contribut
 - Improved code style, started using prettier
 ## [1.2.0] - 2017-08-28
 
-[Unreleased]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.7...HEAD
+[Unreleased]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.8...HEAD
+[5.2.8]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.7...v5.2.8
 [5.2.7]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.6...v5.2.7
 [5.2.6]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.5...v5.2.6
 [5.2.5]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.4...v5.2.5

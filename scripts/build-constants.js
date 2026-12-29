@@ -319,6 +319,16 @@ const run = async () => {
         url: 'https://github.com/lexiforest/curl-impersonate/blob/8e674f96ebae13cdc97b488abb45283e99bd3571/patches/curl.patch#L927',
       },
       {
+        constantOriginal: 'CURLOPT_HTTPHEADER_ORDER_REDIRECTED',
+        constantName: 'HTTPHEADER_ORDER_REDIRECTED',
+        constantNameCamelCase: 'httpheaderOrderRedirected',
+        description:
+          'curl-impersonate: Comma-separated order for normal HTTP headers on followed redirects ' +
+          'with Sec-Fetch-Mode: navigate. Overrides HTTPHEADER_ORDER and HTTP3_HTTPHEADER_ORDER ' +
+          '(but not WS_HTTPHEADER_ORDER). null clears it.',
+        url: 'https://github.com/nomagick/curl-impersonate/blob/HEAD/patches/curl.patch',
+      },
+      {
         constantOriginal: 'CURLOPT_HTTP3_HTTPBASEHEADER',
         constantName: 'HTTP3_HTTPBASEHEADER',
         constantNameCamelCase: 'http3HttpBaseHeader',

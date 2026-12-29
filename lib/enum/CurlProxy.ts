@@ -21,4 +21,12 @@ export enum CurlProxy {
   Socks5 = 5,
   Socks4A = 6,
   Socks5Hostname = 7,
+  /**
+   * HTTPS proxy, attempting HTTP/3 (QUIC) to the proxy. Tunnels use CONNECT-UDP
+   * for HTTP/3 to the origin. Requires a libcurl built with HTTP/3 proxy support
+   * (`proxy-HTTP3` in `Curl.getVersionInfo().features`), which is experimental.
+   *
+   * Added in libcurl 8.21.0.
+   */
+  Https3 = 8,
 }

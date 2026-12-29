@@ -9,10 +9,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Breaking Change
 
 ### Fixed
+- `Curl.getVersionInfo().features` now lists every feature libcurl reports. It used to match libcurl's bitmask against a fixed table, so features added since then (`HTTP3`, `zstd`, `HSTS`, `ECH`, `HTTPSRR`, `threadsafe`, …) and features without a bitmask (`proxy-HTTP3`) were missing. On libcurl >= 7.87.0 it now uses `curl_version_info_data.feature_names`. The order follows libcurl's.
 
 ### Added
+- `CurlProxy.Https3` (`CURLPROXY_HTTPS3`, 8): connect to an HTTPS proxy over HTTP/3, with CONNECT-UDP tunnels for HTTP/3 to the origin. HTTP/3 proxy support is experimental in libcurl and must be built in. The curl-impersonate build already enables it (`-DUSE_PROXY_HTTP3=ON`), and `Curl.getVersionInfo().features` includes `proxy-HTTP3` when it is available.
+- `HTTPHEADER_ORDER_REDIRECTED` option (curl-impersonate fork): the header order used on requests made while following a redirect (`FOLLOWLOCATION`) whose `Sec-Fetch-Mode` is `navigate`. Chrome re-adds client hints on every followed navigation, so they end up behind `Sec-Fetch-Dest` instead of first, and Safari also changes its order after a redirect.
+  - It overrides both `HTTPHEADER_ORDER` and `HTTP3_HTTPHEADER_ORDER`, so one list covers HTTP/1.1, HTTP/2 and HTTP/3. `WS_HTTPHEADER_ORDER` still wins for WebSockets. `null` clears it.
+  - All Chrome and Edge `IMPERSONATE` targets, and safari270, now set it.
 
 ### Changed
+- The curl-impersonate `curl.patch` was regenerated from the rebased curl-chrome fork (still curl 8.23.0). It adds `CURLOPT_HTTPHEADER_ORDER_REDIRECTED` (set by all Chrome and Edge targets and safari270) and drops `Cache-Control: max-age=0` from the default headers of the chrome152, chrome152_macos and chrome154 targets.
+  - The numeric IDs of `CURLOPT_TLS_TRUST_ANCHORS_PERMUTE`, `CURLOPT_HTTP3_HTTPBASEHEADER`, `CURLOPT_HTTP3_TLS_STATUS_REQUEST` and `CURLOPT_HTTP3_TLS_SIGNED_CERT_TIMESTAMPS` went up by one (1043–1046 to 1044–1047). Options are set by name from JavaScript, so this only matters to native code built against the old headers.
 
 ## [5.2.8] - 2026-12-18
 

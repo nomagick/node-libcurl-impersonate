@@ -164,6 +164,18 @@ Napi::Value CurlVersionInfo::GetFeatures(const Napi::CallbackInfo& info) {
   Napi::Array featuresResult = Napi::Array::New(env);
 
   unsigned int currentFeature = 0;
+
+#if NODE_LIBCURL_VER_GE(7, 87, 0)
+  // libcurl >= 7.87.0 lists every feature by name, including the ones without
+  // a bitmask (like proxy-HTTP3), so prefer that list when it is available.
+  if (versionInfo->age >= CURLVERSION_ELEVENTH && versionInfo->feature_names) {
+    for (const char* const* name = versionInfo->feature_names; *name; ++name) {
+      featuresResult.Set(currentFeature++, Napi::String::New(env, *name));
+    }
+    return featuresResult;
+  }
+#endif
+
   for (auto const& feat : CurlVersionInfo::features) {
     if (versionInfo->features & feat.bitmask) {
       featuresResult.Set(currentFeature++, Napi::String::New(env, feat.name));

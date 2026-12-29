@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Breaking Change
 
 ### Fixed
+
+### Added
+
+### Changed
+
+## [5.2.9] - 2026-12-29
+
+### Fixed
 - `Curl.getVersionInfo().features` now lists every feature libcurl reports. It used to match libcurl's bitmask against a fixed table, so features added since then (`HTTP3`, `zstd`, `HSTS`, `ECH`, `HTTPSRR`, `threadsafe`, …) and features without a bitmask (`proxy-HTTP3`) were missing. On libcurl >= 7.87.0 it now uses `curl_version_info_data.feature_names`. The order follows libcurl's.
 
 ### Added
@@ -731,7 +739,8 @@ Special Thanks to [@koskokos2](https://github.com/koskokos2) for their contribut
 - Improved code style, started using prettier
 ## [1.2.0] - 2017-08-28
 
-[Unreleased]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.8...HEAD
+[Unreleased]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.9...HEAD
+[5.2.9]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.8...v5.2.9
 [5.2.8]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.7...v5.2.8
 [5.2.7]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.6...v5.2.7
 [5.2.6]: https://github.com/nomagick/node-libcurl-impersonate/compare/v5.2.5...v5.2.6
